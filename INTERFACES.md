@@ -104,4 +104,4 @@ These are course-specific adapters, not original book signatures. Use each probl
 | C10E07 | [C10E07_Cheap_Christmas_Lights](Chapter_10_Big_O/Exercises/C10E07_Cheap_Christmas_Lights) | `solve(data: str) -> str` |
 | C10E08 | [C10E08_Party_Lamps](Chapter_10_Big_O/Exercises/C10E08_Party_Lamps) | `solve(data: str) -> str` |
 
-Every task also includes `student_info.py` with `get_name() -> str`. Return a nonempty string literal. This function is separate from the problem solution and coverage metrics.
+Every `solution.py` also contains `get_name() -> str`. Return a nonempty string literal, use an alias for public work, and retain the `# pragma: no cover` marker. Do not add identity tests to `test_manual.py`.
