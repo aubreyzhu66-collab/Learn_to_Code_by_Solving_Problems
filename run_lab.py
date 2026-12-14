@@ -2,6 +2,7 @@
 This is not a security sandbox. Teacher tests must stay separate.
 """
 import argparse
+import ast
 import hashlib
 import importlib.metadata as metadata
 import json
@@ -74,9 +75,18 @@ def main():
                    seconds=a.seconds)
     try:
         summary["versions"] = {x:metadata.version(x) for x in ("pytest","pynguin","pytest-cov","pytest-html")}
-        for name in ("solution.py","test_manual.py"):
+        names = ("solution.py", "test_manual.py", "student_info.py")
+        for name in names:
             shutil.copy2(problem / name, work / name)
-        hashes = {n:digest(work / n) for n in ("solution.py","test_manual.py")}
+        # Extract literal identity without importing or executing it.
+        node = ast.parse((work / "student_info.py").read_text(encoding="utf-8"))
+        functions = [n for n in node.body if isinstance(n, ast.FunctionDef) and n.name == "get_name"]
+        if len(functions) != 1:
+            raise ValueError("Define exactly one get_name() in student_info.py")
+        returns = [n for n in functions[0].body if isinstance(n, ast.Return)]
+        if len(returns) != 1 or not isinstance(returns[0].value, ast.Constant) or not isinstance(returns[0].value.value, str) or not returns[0].value.value.strip():
+            raise ValueError("In student_info.py, get_name() must directly return a nonempty name or assigned alias")
+        hashes = {n:digest(work / n) for n in names}
         summary["snapshot_sha256"] = hashes
         def verify():
             if any(digest(work/n)!=h for n,h in hashes.items()):
@@ -111,7 +121,7 @@ def main():
         summary["coverage_gain_percentage_points"] = round(c-m,4) if m is not None and c is not None else None
         summary["status"] = "complete"
         print("Manual and combined reports saved under",work/"reports")
-    except (OSError,ValueError,KeyError,RuntimeError,ET.ParseError,subprocess.TimeoutExpired) as exc:
+    except (OSError,ValueError,KeyError,RuntimeError,ET.ParseError,SyntaxError,subprocess.TimeoutExpired) as exc:
         summary["error"] = str(exc)
         print("Incomplete:",exc,file=sys.stderr)
     finally:

@@ -12,7 +12,7 @@ A Python testing and problem-solving course companion for Daniel Zingaro's 2021 
 
 ## Work on a problem / 每道题
 
-Read its README and [function interface list](INTERFACES.md). Write `solution.py` and your own `test_manual.py`. Do not copy the teacher's tests. Commit the initial version before receiving feedback.
+Read its README and [function interface list](INTERFACES.md). Write `solution.py` and your own `test_manual.py`. Fill in `student_info.py`: `get_name()` must return a literal nonempty name (private repository only) or a teacher-assigned alias. The teacher collects identity from the snapshot; it is not part of your solution coverage. Do not copy the teacher's tests. Commit the initial version before receiving feedback.
 
 Run from the project root:
 ```bash
@@ -20,7 +20,7 @@ python run_lab.py P01
 ```
 For the first chapter exercise: `python run_lab.py C01E01`. All IDs are in [problem_index.json](problem_index.json).
 
-The runner saves a timestamped code/test snapshot; runs manual tests only; generates extra tests with Pynguin; runs manual + generated tests; writes two HTML test reports, two HTML coverage reports, JSON and JUnit XML. A failed or incomplete run is retained. Open each stage's `reports/manual/test_report.html`, `reports/manual/coverage_html/index.html`, and the corresponding combined reports. **Coverage is not correctness.** Pynguin executes your code and cannot infer the task specification. Run trusted code only. Timeouts do not constitute a security sandbox. Exercises with arbitrary input strings or file adapters may need special treatment; not all are guaranteed to generate useful automated tests. Only code snapshots for the two starter Python files are copied.
+The runner saves a timestamped code/test snapshot; runs manual tests only; generates extra tests with Pynguin; runs manual + generated tests; writes two HTML test reports, two HTML coverage reports, JSON and JUnit XML. A failed or incomplete run is retained. Open each stage's `reports/manual/test_report.html`, `reports/manual/coverage_html/index.html`, and the corresponding combined reports. **Coverage is not correctness.** Pynguin executes your code and cannot infer the task specification. Run trusted code only. Timeouts do not constitute a security sandbox. Exercises with arbitrary input strings or file adapters may need special treatment; not all are guaranteed to generate useful automated tests. The two starter Python files and student_info.py are copied into each snapshot.
 
 Copy REFLECTION_TEMPLATE.md into your problem folder as reflection.md, complete it, commit and push. Keep the first run; don't overwrite evidence. The teacher separately checks initial code against private tests. Never upload .venv or personal identifiers.
 
@@ -38,3 +38,6 @@ Copy REFLECTION_TEMPLATE.md into your problem folder as reflection.md, complete 
 
 ## Scope
 Function signatures are course-specific adaptations of judge tasks. Book text is not reproduced; consult your copy of the textbook and original judge specifications. The 25 teacher tests are not in this student repository. Windows/macOS and Pynguin execution must be smoke-tested before school-wide rollout.
+
+## Identity / 学生身份
+Fill in get_name() for every task before running the lab. Keep your repository private and share access with your teacher. Public work must use a non-identifying alias; never put real student names or research records in a public fork. The name function does not prove identity; the teacher also tracks the repository.
