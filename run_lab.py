@@ -91,13 +91,16 @@ def main():
         def verify():
             if any(digest(work/n)!=h for n,h in hashes.items()):
                 raise RuntimeError("Snapshot changed during execution; results invalid")
-        (work / "lab_pytest.ini").write_text("[pytest]\n",encoding="utf-8")
+        (work / "lab_pytest.ini").write_text("[pytest]\nempty_parameter_set_mark = fail_at_collect\n",encoding="utf-8")
         (work / "lab_coveragerc.ini").write_text("[run]\nbranch = True\n[report]\nexclude_also =\n    ^\\s*def get_name\\(\n",encoding="utf-8")
         env = os.environ.copy()
         env.pop("PYTEST_ADDOPTS",None)
         env.pop("PYTHONPATH",None)
         summary["manual"] = report(work,"manual",["test_manual.py"],env)
         verify()
+        counts = summary["manual"]["test_counts"]
+        if counts["passed"] + counts["failed"] == 0:
+            raise RuntimeError("Add and execute at least one independent manual test before Pynguin feedback.")
         generated = work / "generated_tests"
         generated.mkdir()
         exe = Path(sys.executable).with_name("pynguin.exe" if os.name=="nt" else "pynguin")

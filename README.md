@@ -12,7 +12,7 @@ A Python testing and problem-solving course companion for Daniel Zingaro's 2021 
 
 ## Work on a problem / 每道题
 
-Read its README and [function interface list](INTERFACES.md). Write `solution.py` and your own `test_manual.py`. In `solution.py`, fill in `get_name()` must return a literal nonempty name (private repository only) or a teacher-assigned alias. The teacher collects identity from the snapshot; it is not part of your solution coverage. Do not copy the teacher's tests. Commit the initial version before receiving feedback.
+Read its README and [function interface list](INTERFACES.md). Write `solution.py`. In `test_manual.py`, the pytest parameterized template is already provided: fill in your own test-case tuples, including expected outputs. In `solution.py`, make `get_name()` return a nonempty literal name (private repository only) or a teacher-assigned alias. The teacher collects identity from the snapshot; it is not part of your solution coverage. Do not copy the teacher's tests. Design normal, boundary, and extreme valid cases; add invalid cases only if specified. At least one independently designed manual test must execute before the runner starts Pynguin. Empty parameter lists are collection errors, not completed tests. Commit the initial version before receiving feedback.
 
 Run from the project root:
 ```bash
