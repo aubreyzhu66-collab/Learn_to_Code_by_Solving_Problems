@@ -1,1 +1,40 @@
-# Learn_to_Code_by_Solving_Problems
+# Learn to Code by Solving Problems — Student Project
+
+A Python testing and problem-solving course companion for Daniel Zingaro's 2021 book. Contains 25 worked-problem **starter folders**, 72 new chapter exercises and two Chapter 6 refactoring revisits. No solutions or teacher answer keys are included.
+
+## Setup / 首次配置（每台电脑一次）
+
+1. Fork or create a private copy of this repository. **Public forks are public: do not publish identifiable student research data.** For private school submissions, use a private copy with teacher access rather than a public fork.
+2. Clone your repository and open its root in PyCharm. Install Python 3.10 if missing.
+3. In Terminal: macOS `python3.10 setup_local.py`; Windows `py -3.10 setup_local.py`.
+4. Select existing project interpreter: `.venv/bin/python` (macOS/Linux) or `.venv/Scripts/python.exe` (Windows). Reopen Terminal and verify `python --version`.
+5. If dependency installation fails, keep the exact error and contact the teacher; do not silently change versions. No Docker needed.
+
+## Work on a problem / 每道题
+
+Read its README and [function interface list](INTERFACES.md). Write `solution.py` and your own `test_manual.py`. Do not copy the teacher's tests. Commit the initial version before receiving feedback.
+
+Run from the project root:
+```bash
+python run_lab.py P01
+```
+For the first chapter exercise: `python run_lab.py C01E01`. All IDs are in [problem_index.json](problem_index.json).
+
+The runner saves a timestamped code/test snapshot; runs manual tests only; generates extra tests with Pynguin; runs manual + generated tests; writes two HTML test reports, two HTML coverage reports, JSON and JUnit XML. A failed or incomplete run is retained. Open each stage's `reports/manual/test_report.html`, `reports/manual/coverage_html/index.html`, and the corresponding combined reports. **Coverage is not correctness.** Pynguin executes your code and cannot infer the task specification. Run trusted code only. Timeouts do not constitute a security sandbox. Exercises with arbitrary input strings or file adapters may need special treatment; not all are guaranteed to generate useful automated tests. Only code snapshots for the two starter Python files are copied.
+
+Copy REFLECTION_TEMPLATE.md into your problem folder as reflection.md, complete it, commit and push. Keep the first run; don't overwrite evidence. The teacher separately checks initial code against private tests. Never upload .venv or personal identifiers.
+
+## Contents / 目录
+- [Chapter 01 — Getting Started](Chapter_01_Getting_Started)
+- [Chapter 02 — Making Decisions](Chapter_02_Making_Decisions)
+- [Chapter 03 — Definite Loops](Chapter_03_Definite_Loops)
+- [Chapter 04 — Indefinite Loops](Chapter_04_Indefinite_Loops)
+- [Chapter 05 — Lists](Chapter_05_Lists)
+- [Chapter 06 — Functions](Chapter_06_Functions)
+- [Chapter 07 — Files](Chapter_07_Files)
+- [Chapter 08 — Sets and Dictionaries](Chapter_08_Sets_and_Dictionaries)
+- [Chapter 09 — Complete Search](Chapter_09_Complete_Search)
+- [Chapter 10 — Big O](Chapter_10_Big_O)
+
+## Scope
+Function signatures are course-specific adaptations of judge tasks. Book text is not reproduced; consult your copy of the textbook and original judge specifications. The 25 teacher tests are not in this student repository. Windows/macOS and Pynguin execution must be smoke-tested before school-wide rollout.

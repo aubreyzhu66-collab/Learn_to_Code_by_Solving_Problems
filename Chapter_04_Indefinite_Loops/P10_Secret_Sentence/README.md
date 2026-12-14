@@ -1,0 +1,14 @@
+# P10 Secret Sentence
+
+Source: https://dmoj.ca/problem/coci08c3p2
+
+## Course interface
+
+```python
+def secret_sentence(encoded: str) -> str:
+    ...
+```
+
+Decode valid lowercase sentence: each original vowel is followed by p and the same vowel. Maximum encoded length 100.
+
+Read the original specification. Independently implement the function in solution.py and tests in test_manual.py. Do not run input() or file operations at module import. Run from course root: `python run_lab.py P10`. For judge submissions, adapt input/output separately under a main guard.
