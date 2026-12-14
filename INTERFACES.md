@@ -1,6 +1,6 @@
 # Function interfaces / 函数接口
 
-These are course-specific adapters, not original book signatures. Use each problem README for full contract.
+These are course-specific adapters, not original book signatures. Use the comments at the top of each problem's `solution.py` for the full contract and original problem link.
 
 | ID | Directory | Signature |
 |---|---|---|
